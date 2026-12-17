@@ -1,6 +1,6 @@
 """
-Bake the content of the JSON data files (about.json, research.json, projects.json,
-teaching.json, service.json, publications.json) directly into index.html.
+Bake the content of the JSON data files (about.json, research.json, education.json,
+projects.json, teaching.json, service.json, publications.json) directly into index.html.
 
 Why: a crawler that doesn't execute JS would otherwise see empty containers, since
 these sections used to be rendered client-side by fetching the JSON and setting
@@ -237,6 +237,7 @@ def replace_container(html_text, tag, element_id, new_inner):
 def main():
     about = load("about.json")
     research = load("research.json")
+    education = load("education.json")
     projects = load("projects.json")
     teaching = load("teaching.json")
     service = load("service.json")
@@ -248,6 +249,7 @@ def main():
     replacements = [
         ("div", "interests-list", render_interests(about["interests"])),
         ("div", "research-list", render_timeline(research, LIST_COLLAPSE_LIMIT)),
+        ("div", "education-list", render_timeline(education, LIST_COLLAPSE_LIMIT)),
         ("div", "projects-list", render_timeline(projects, LIST_COLLAPSE_LIMIT)),
         ("div", "teaching-courses-list", render_timeline(teaching["courses"], LIST_COLLAPSE_LIMIT)),
         ("div", "teaching-guest-lectures-list", render_timeline(teaching["guestLectures"], LIST_COLLAPSE_LIMIT)),
