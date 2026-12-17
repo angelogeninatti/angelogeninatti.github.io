@@ -238,6 +238,10 @@ function setupNavHighlight() {
       const el = document.getElementById(id);
       if (el && el.getBoundingClientRect().top <= NAV_H) activeId = id;
     }
+    // The last section (Education) is too short for its top to ever reach the
+    // nav bar, so once the page can't scroll any further, highlight it.
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    if (atBottom && document.getElementById(linkedIds.at(-1))) activeId = linkedIds.at(-1);
     navLinks.forEach(a =>
         a.classList.toggle("active", a.getAttribute("href") === "#" + activeId)
     );
