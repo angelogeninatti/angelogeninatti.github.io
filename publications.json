@@ -94,6 +94,19 @@
     "unpinned": false
   },
   {
+    "id": "orcid_237325088_enhancing_recommender_systems",
+    "type": "journal",
+    "title": "Enhancing recommender systems through LLM-based item representation augmentation with latent narrative signals",
+    "authors": "Fabio Ferrero, Angelo Geninatti Cossatin, Liliana Ardissono, Noemi Mauro",
+    "venue": "Applied Soft Computing",
+    "year": 2026,
+    "doi": "10.1016/j.asoc.2026.117144",
+    "pdf": null,
+    "note": "",
+    "featured": false,
+    "unpinned": false
+  },
+  {
     "id": "orcid_216405375_evaluating_the_role_of_context",
     "type": "conference",
     "title": "Evaluating the Role of Context Representations in the Behavioral Fidelity of LLM-based Personas for Food Preferences",

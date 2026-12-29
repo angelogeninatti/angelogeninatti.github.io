@@ -191,6 +191,17 @@ def render_timeline(items, limit=None):
         </div>''' for it in items)
 
 
+def render_optional_timeline(heading, list_id, items, limit=None):
+    """A sub-subheading plus its timeline, or nothing at all when `items` is
+    empty (so an empty list shows no orphan heading)."""
+    if not items:
+        return ""
+    return f'''
+      <div class="exp-sub-subheading">{heading}</div>
+      <div class="timeline" id="{list_id}">{render_timeline(items, limit)}</div>
+      '''
+
+
 def render_awards(items, limit=None):
     if limit is not None:
         items = most_recent_first(items, field="year")
@@ -255,6 +266,9 @@ def main():
         ("div", "teaching-guest-lectures-list", render_timeline(teaching["guestLectures"], LIST_COLLAPSE_LIMIT)),
         ("div", "teaching-student-support-list", render_timeline(teaching["studentSupport"], LIST_COLLAPSE_LIMIT)),
         ("div", "teaching-thesis-list", render_timeline(teaching["thesisSupervision"], LIST_COLLAPSE_LIMIT)),
+        ("div", "service-editorial-block", render_optional_timeline(
+            "Editorial Service", "service-editorial-list",
+            service.get("editorialService", []), LIST_COLLAPSE_LIMIT)),
         ("div", "service-conference-list", render_timeline(service["conferenceOrganisation"], LIST_COLLAPSE_LIMIT)),
         ("div", "service-volunteering-list", render_timeline(service["studentVolunteering"], LIST_COLLAPSE_LIMIT)),
         ("ul", "service-awards-list", render_awards(service["awardsGrants"], LIST_COLLAPSE_LIMIT)),
